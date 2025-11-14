@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <title>Bluefield Beginnings — Farm Prototype</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game">
+    <div class="stage" role="application" aria-label="Bluefield Beginnings prototype">
+      <div class="play">
+        <div class="sky"></div>
+
+        <div class="platform" id="platform">
+          <div class="water-hole" id="waterHole" title="Klicka här för att använda vatten (måste köpas först)">
+            <div class="hole-label">Hål<br><span id="holeCountLabel" style="font-weight:700">0</span></div>
+          </div>
+
+          <div style="position:relative; z-index:4; margin-top:80px;">
+            <div style="text-align:center; margin-bottom:8px; color:#01364c; font-weight:700;">Din åker (10 plättar)</div>
+            <div class="farm" id="farm"></div>
+          </div>
+        </div>
+
+        <div class="bottombar" style="left:18px; right:18px;">
+          <div class="left-ui">
+            <button class="btn small" id="shopBtn">Butik</button>
+            <div class="info" id="moneyLabel">Kr: 0</div>
+            <div class="info" id="seedsLabel">Vetefrö: 0 • Tomatfrö: 0 • Vatten: 0</div>
+          </div>
+          <div class="right-ui">
+            <button class="btn small" id="sellBtn">Sälj allt (10kr/vete, 60kr/tomat)</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hud">
+        <div class="panel">
+          <div class="title">Status</div>
+          <div class="row"><div>Pengar</div><div id="hudMoney">0 kr</div></div>
+          <div class="row"><div>Frön</div><div id="hudSeeds">Vete 0 / Tomat 0</div></div>
+          <div class="row"><div>Vatten</div><div id="hudWater">0 enheter</div></div>
+          <div class="row"><div>Skörd</div><div id="hudProduce">Vete 0 • Tomat 0</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="title">Instruktioner</div>
+          <div class="hint">1) Klicka en åkerplätt för att plantera (behöver frö).<br>
+            2) Köp vatten i Butik och klicka på Hålet för att vattna upp till 20 torra plantor.<br>
+            3) Växter behöver vatten för att växa. Vete 20s, Tomat 60s.<br>
+            4) Tryck "Sälj allt" för att sälja alla skördade grödor.</div>
+        </div>
+
+        <div class="panel">
+          <div class="title">Snabbstatistik</div>
+          <div class="row"><div>Dag-timer</div><div id="clock">0s</div></div>
+          <div class="row"><div>Växande plantor</div><div id="growingCount">0</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- shop modal -->
+  <div class="modal" id="shopModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="font-weight:700">Butik</div>
+        <button id="closeShop" class="small btn" style="background:#9ad6ff">Stäng</button>
+      </div>
+      <div class="shop-item">
+        <div>
+          <div style="font-weight:700">Vetefrö</div>
+          <div class="hint">Kostar 3 kr — vete växer 20 sek (måste vattnas)</div>
+        </div>
+        <div><button class="btn small" data-item="wheatSeed">Köp 3kr</button></div>
+      </div>
+      <div class="shop-item">
+        <div>
+          <div style="font-weight:700">Tomatfrö</div>
+          <div class="hint">Kostar 50 kr — tomat växer 60 sek (måste vattnas)</div>
+        </div>
+        <div><button class="btn small" data-item="tomatoSeed">Köp 50kr</button></div>
+      </div>
+      <div class="shop-item">
+        <div>
+          <div style="font-weight:700">Vatten</div>
+          <div class="hint">Kostar 5 kr — räcker till 20 växter per enhet</div>
+        </div>
+        <div><button class="btn small" data-item="water">Köp 5kr</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
